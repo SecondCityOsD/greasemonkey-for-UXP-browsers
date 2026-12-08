@@ -21,17 +21,12 @@ Cu.import("chrome://greasemonkey-modules/content/util.js");
 
 const EDITOR_PATH_DEFAULT = "[Scratchpad]";
 
-// Preferences is modeless (GM_BrowserUI.openOptions marks its copies), so
+// Preferences is modeless if opened by GM_BrowserUI.openOptions, so
 // the browser stays usable while it's open.  The Add-ons Manager opens
 // add-on options modal, though, unless browser.preferences.instantApply
 // is on: such a copy hands over before it's ever shown.
-if (!GM_isModelessOptions()) {
+if (window.opener.document.URL == "about:addons") {
   GM_handOverToModelessOptions();
-}
-
-function GM_isModelessOptions() {
-  let args = window.arguments;
-  return !!(args && args[0] && args[0].modeless);
 }
 
 /**
@@ -43,9 +38,9 @@ function GM_isModelessOptions() {
 function GM_handOverToModelessOptions() {
   let browserWin = Services.wm.getMostRecentWindow("navigator:browser");
   if (!browserWin || !browserWin.GM_BrowserUI) {
-    return undefined;
+    return;
   }
-  browserWin.setTimeout(browserWin.GM_BrowserUI.openOptions, 150);
+  browserWin.setTimeout(browserWin.GM_BrowserUI.openOptions, 0);
   window.close();
 }
 

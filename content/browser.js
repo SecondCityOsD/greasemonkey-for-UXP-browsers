@@ -27,7 +27,7 @@ AddonManager.getAddonByID(GM_CONSTANTS.addonGUID, function (aAddon) {
 
 
 const FILE_SCRIPT_EXTENSION_1_REGEXP = new RegExp(
-    GM_CONSTANTS.fileScriptExtensionRegexp + "$", ""); 
+    GM_CONSTANTS.fileScriptExtensionRegexp + "$", "");
 const FILE_SCRIPT_EXTENSION_2_REGEXP = new RegExp(
     GM_CONSTANTS.fileScriptExtensionRegexp + "(\\?|$)", "");
 const FILE_SCRIPT_CONTENT_TYPE_NO_REGEXP = new RegExp(
@@ -429,20 +429,13 @@ GM_BrowserUI.openOptions = function () {
   let windows = Services.wm.getEnumerator("greasemonkey:options");
   while (windows.hasMoreElements()) {
     let win = windows.getNext();
-    if (!win.closed && GM_BrowserUI.isModelessOptions(win)) {
+    if (!win.closed) {
       win.focus();
-      return undefined;
+      return;
     }
   }
   openDialog("chrome://greasemonkey/content/options.xul", "",
-      "chrome,dialog,resizable", {"modeless": true});
-};
-
-/** Whether aWin is a Preferences window openOptions() opened (marked by
- *  its argument), not a modal copy about to hand over. */
-GM_BrowserUI.isModelessOptions = function (aWin) {
-  let args = aWin.arguments;
-  return !!(args && args[0] && args[0].modeless);
+      "chrome,resizable");
 };
 
 GM_BrowserUI.checkDisabledScriptNavigation = function (
