@@ -29,11 +29,10 @@
 <!ENTITY menu.webSites "Web sites...">
 <!ENTITY menu.webSites.accesskey "W">
 <!ENTITY menu.webSites.getUserScripts "Get User Scripts">
-<!--
 <!ENTITY menu.webSites.greasespot "Greasespot Blog">
 <!ENTITY menu.webSites.greasespotWiki "Greasespot Wiki">
--->
 <!ENTITY menu.webSites.manual "Greasemonkey Manual">
+<!ENTITY menu.webSites.reportBug "Report a bug">
 <!ENTITY newScript.description "Aprašymas">
 <!ENTITY newScript.excludes "Kuriuose neveikia (po vieną eilutėj)">
 <!ENTITY newScript.fromClipboard "Use Script From Clipboard">
@@ -58,9 +57,6 @@
 <!ENTITY timeoutUpdatesUnits "Seconds">
 <!ENTITY uninstall "Pašalinti">
 <!ENTITY updateChecking "Atnaujinimų tikrinimas">
-
-<!-- 3.7.x: New... menu (about:addons) + Web-sites browse list.
-     en-US source values below; translate per locale. -->
 <!ENTITY menu.newButton            "New...">
 <!ENTITY menu.new.create           "Create new userscript">
 <!ENTITY menu.new.greasyfork       "Install from GreasyFork">
@@ -74,18 +70,9 @@
 <!ENTITY menu.webSites.greasyfork  "GreasyFork">
 <!ENTITY menu.webSites.openuserjs  "OpenUserJS">
 <!ENTITY menu.webSites.gist        "GitHub Gist">
-
-<!-- 3.8.1: entities present in en-US but absent here, added as English
-     fallback to prevent a fatal XML "undefined entity" parse error (issue #23).
-     Translate when convenient. -->
-<!ENTITY menu.webSites.reportBug "Report a bug">
-
-<!-- 3.9: script update scheduling (en-US fallback; translate). -->
 <!ENTITY intervalUpdates           "Check for script updates every">
 <!ENTITY intervalUpdatesUnits      "day(s); 0 disables scheduled checks">
 <!ENTITY updatesCheckNow           "Check now">
-
-<!-- 3.9: scheduled on-disk backups (en-US fallback; translate). -->
 <!ENTITY options.backups           "Backups">
 <!ENTITY intervalBackups           "Back up all scripts every">
 <!ENTITY intervalBackupsUnits      "day(s); 0 disables automatic backups">

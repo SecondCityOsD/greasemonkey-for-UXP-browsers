@@ -14,16 +14,13 @@
 <!ENTITY promptForNewPage.msg "Enter a new URL below. You can specify multiple pages using the wildcard (*) character.">
 <!ENTITY promptForNewPage.title "Add Page">
 <!ENTITY scriptPrefs.tab.settings           "Settings">
+<!ENTITY scriptPrefs.tab.userPrefs "User Preferences">
 <!ENTITY scriptPrefs.tab.values             "Values">
 <!ENTITY scriptPrefs.tab.externals          "Externals">
-
-<!-- Section captions in the Settings tab -->
 <!ENTITY scriptPrefs.section.metadata       "Metadata">
 <!ENTITY scriptPrefs.section.behaviour      "Behavior">
 <!ENTITY scriptPrefs.section.pages          "Pages">
 <!ENTITY scriptPrefs.section.permissions    "Permissions">
-
-<!-- Metadata field labels (read-only fields populated from the script) -->
 <!ENTITY scriptPrefs.label.metaName         "Name">
 <!ENTITY scriptPrefs.label.metaNamespace    "Namespace">
 <!ENTITY scriptPrefs.label.metaVersion      "Version">
@@ -34,12 +31,13 @@
 <!ENTITY scriptPrefs.label.metaUpdateURL    "Update URL">
 <!ENTITY scriptPrefs.label.metaDownloadURL  "Download URL">
 <!ENTITY scriptPrefs.label.metaInstalled    "Installed">
+<!ENTITY scriptPrefs.label.metaSize          "Size">
 <!ENTITY scriptPrefs.label.metaLastUpdate   "Last updated">
-
-<!-- Behaviour field labels and dropdown values -->
 <!ENTITY scriptPrefs.label.runAt            "Run at">
 <!ENTITY scriptPrefs.label.noFrames         "No frames">
 <!ENTITY scriptPrefs.label.noFramesValue    "Skip child frames">
+<!ENTITY scriptPrefs.label.noFramesTooltip  "When checked, the script runs only in the top-level page and is skipped inside iframes / child frames.  Maps to the @noframes metadata directive.">
+<!ENTITY scriptPrefs.label.noFramesTooltip.short "@noframes — skip iframes / child frames">
 <!ENTITY scriptPrefs.label.injectInto       "Inject into">
 <!ENTITY scriptPrefs.injectInto.auto        "Auto">
 <!ENTITY scriptPrefs.injectInto.page        "Page context">
@@ -49,20 +47,16 @@
 <!ENTITY scriptPrefs.autoUpdate.on          "On">
 <!ENTITY scriptPrefs.autoUpdate.off         "Off">
 <!ENTITY scriptPrefs.label.position         "Execution position">
-
-<!-- Pages section sub-headers -->
 <!ENTITY scriptPrefs.pages.userHint         "These rules are added on top of the script's own.">
+<!ENTITY scriptPrefs.section.userPages "User pages">
+<!ENTITY scriptPrefs.section.scriptDeclared "Script-declared pages (read-only)">
 <!ENTITY scriptPrefs.pages.scriptDeclaredHeader "Script-declared (read-only)">
 <!ENTITY scriptPrefs.pages.scriptHint       "From the script's @include / @match / @exclude.">
-
-<!-- Permissions section field labels -->
 <!ENTITY scriptPrefs.label.grants           "Granted APIs">
 <!ENTITY scriptPrefs.label.connects         "Allowed connect hosts">
 <!ENTITY scriptPrefs.label.requires         "@require">
 <!ENTITY scriptPrefs.label.resources        "@resource">
 <!ENTITY scriptPrefs.label.antifeatures     "Antifeatures">
-
-<!-- Values tab -->
 <!ENTITY scriptPrefs.values.add             "Add…">
 <!ENTITY scriptPrefs.values.edit            "Edit…">
 <!ENTITY scriptPrefs.values.delete          "Delete">
@@ -70,8 +64,6 @@
 <!ENTITY scriptPrefs.values.type            "Type">
 <!ENTITY scriptPrefs.values.value           "Value">
 <!ENTITY scriptPrefs.values.empty           "This script has no stored values.">
-
-<!-- Externals tab: the script's @require and @resource files -->
 <!ENTITY scriptPrefs.externals.type        "Type">
 <!ENTITY scriptPrefs.externals.address     "Address">
 <!ENTITY scriptPrefs.externals.size        "Size">
@@ -83,19 +75,9 @@
 <!ENTITY scriptPrefs.externals.downloadAgain "Download Again">
 <!ENTITY scriptPrefs.externals.downloadAgain.tooltip "Downloads the files again from their addresses, checking any pinned hash. This also repairs a script whose files are missing.">
 <!ENTITY scriptPrefs.externals.empty       "This script uses no @require or @resource files.">
-<!ENTITY scriptPrefs.label.noFramesTooltip  "When checked, the script runs only in the top-level page and is skipped inside iframes / child frames.  Maps to the @noframes metadata directive.">
-<!ENTITY scriptPrefs.label.noFramesTooltip.short "@noframes — skip iframes / child frames">
-<!ENTITY scriptPrefs.label.metaSize          "Size">
 <!ENTITY scriptPrefs.button.ok              "OK">
 <!ENTITY scriptPrefs.button.cancel          "Cancel">
 <!ENTITY scriptPrefs.copy                   "Copy">
 <!ENTITY scriptPrefs.copy.accesskey         "C">
 <!ENTITY scriptPrefs.selectAll              "Select All">
 <!ENTITY scriptPrefs.selectAll.accesskey    "A">
-
-<!-- 3.8.1: entities present in en-US but absent here, added as English
-     fallback to prevent a fatal XML "undefined entity" parse error (issue #23).
-     Translate when convenient. -->
-<!ENTITY scriptPrefs.tab.userPrefs "User Preferences">
-<!ENTITY scriptPrefs.section.userPages "User pages">
-<!ENTITY scriptPrefs.section.scriptDeclared "Script-declared pages (read-only)">
