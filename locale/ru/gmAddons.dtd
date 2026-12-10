@@ -9,15 +9,15 @@
 <!ENTITY forcedFindUpdate "Принудительно проверить обновления">
 <!ENTITY installUpdate "Установить обновление">
 <!ENTITY moveDown "Переместить ниже">
-<!ENTITY moveDown.accesskey "D">
+<!ENTITY moveDown.accesskey "ж">
 <!ENTITY moveToBottom "Переместить в конец">
-<!ENTITY moveToBottom.accesskey "B">
+<!ENTITY moveToBottom.accesskey "к">
 <!ENTITY moveToTop "Переместить в начало">
-<!ENTITY moveToTop.accesskey "T">
+<!ENTITY moveToTop.accesskey "а">
 <!ENTITY moveUp "Переместить выше">
-<!ENTITY moveUp.accesskey "U">
+<!ENTITY moveUp.accesskey "ы">
 <!ENTITY newScript "Создать новый скрипт">
-<!ENTITY newScript.accesskey "C">
+<!ENTITY newScript.accesskey "н">
 <!ENTITY show "Показать содержащую папку">
 <!ENTITY show.accesskey "к">
 <!ENTITY sort.byExecution "Сортировать по порядку выполнения">
@@ -30,11 +30,7 @@
 <!ENTITY sort.status "Статус">
 <!ENTITY backup.exportAll "Экспортировать все...">
 <!ENTITY backup.import "Импортировать...">
-
-<!-- 3.7.0: live-search placeholder; translate as needed. -->
 <!ENTITY greasemonkey.search.placeholder "Поиск скриптов...">
-
-<!-- 3.7.x: user-script context-menu actions (right-click in the list). -->
 <!ENTITY gmEnable  "Включить">
 <!ENTITY gmDisable "Отключить">
 <!ENTITY gmRemove  "Удалить">
