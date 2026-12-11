@@ -628,9 +628,12 @@ function init() {
   // nothing and the detail button was hidden (.addon-control[disabled]
   // is display:none).  A disabled script's options are still worth
   // opening, so user scripts get their own rule and our non-modal,
-  // de-duplicated window; every other add-on type is handed to the
-  // original command unchanged.  The AOM looks commands up by name on
-  // every use, so replacing the entry is enough.
+  // de-duplicated window.  Greasemonkey's own Options opens its modeless
+  // Preferences directly: the original command opens it modal, and that
+  // copy had to close itself and open the modeless one, so two windows
+  // showed.  Every other add-on is handed to the original command
+  // unchanged.  The AOM looks commands up by name on every use, so
+  // replacing the entry is enough.
   let platformShowItemPreferences =
       gViewController.commands.cmd_showItemPreferences;
   gViewController.commands.cmd_showItemPreferences = {
@@ -643,6 +646,10 @@ function init() {
       "doCommand": function (aAddon) {
         if (aAddon && (aAddon.type == GM_CONSTANTS.scriptAddonType)) {
           GM_util.openScriptOptions(aAddon._script);
+          return undefined;
+        }
+        if (aAddon && (aAddon.id == GM_CONSTANTS.addonGUID)
+            && GM_util.openOptions()) {
           return undefined;
         }
         return platformShowItemPreferences.doCommand(aAddon);

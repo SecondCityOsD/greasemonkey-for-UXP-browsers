@@ -1,5 +1,10 @@
 ## Changelog
 
+#### Unreleased
+
+**Fixed**
+- Options in the Add-ons Manager opens one Preferences window, not two
+
 #### 3.10
 
 **New**

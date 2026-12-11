@@ -61,6 +61,7 @@ XPCOMUtils.defineLazyModuleGetter(GM_util, "logError", "chrome://greasemonkey-mo
 XPCOMUtils.defineLazyModuleGetter(GM_util, "memoize", "chrome://greasemonkey-modules/content/util/memoize.js");
 XPCOMUtils.defineLazyModuleGetter(GM_util, "newUserScript", "chrome://greasemonkey-modules/content/util/newUserScript.js");
 XPCOMUtils.defineLazyModuleGetter(GM_util, "openInEditor", "chrome://greasemonkey-modules/content/util/openInEditor.js");
+XPCOMUtils.defineLazyModuleGetter(GM_util, "openOptions", "chrome://greasemonkey-modules/content/util/openOptions.js");
 XPCOMUtils.defineLazyModuleGetter(GM_util, "openScriptOptions", "chrome://greasemonkey-modules/content/util/openScriptOptions.js");
 XPCOMUtils.defineLazyModuleGetter(GM_util, "parseMetaLine", "chrome://greasemonkey-modules/content/util/parseMetaLine.js");
 XPCOMUtils.defineLazyModuleGetter(GM_util, "scriptDir", "chrome://greasemonkey-modules/content/util/scriptDir.js");
