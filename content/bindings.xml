@@ -88,6 +88,11 @@
               break;
             }
           }
+
+          // Every change to the list ends here (set, add, edit, remove):
+          // tell the window, for what depends on the list's contents.
+          this.dispatchEvent(new CustomEvent("CludesChanged",
+              {"bubbles": true}));
         </body>
       </method>
 

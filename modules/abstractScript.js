@@ -117,7 +117,8 @@ Object.defineProperty(AbstractScript.prototype, "globalExcludes", {
  *   2. URL matches a global exclude → false
  *   3. URL matches a user exclude → false
  *   4. URL matches a user include/match → true
- *   5. userOverride is set but no user includes defined → match against "*"
+ *   5. userOverride is set → false (the script's own rules are off; with
+ *      no user includes or matches it runs nowhere)
  *   6. URL matches a script @exclude → false
  *   7. URL matches a script @include or @match → true
  *   8. No rules matched → false
@@ -233,14 +234,12 @@ AbstractScript.prototype.matchesURL = function (aUrl) {
   }
   if (this.userIncludes.some(testClude) || this.userMatches.some(testMatch)) {
     return true;
-  } else {
-    if (this.userOverride) {
-      if ((this.userIncludes.length == 0) && (this.userMatches.length == 0)) {
-        return [GM_CONSTANTS.script.includeAll].some(testClude);
-      } else {
-        return false;
-      }
-    }
+  }
+  // With the script's own rules off, only the user's includes and matches
+  // count; with none, the script runs nowhere, as in Tampermonkey,
+  // ScriptCat, FireMonkey and Greasemonkey 4 (#30).
+  if (this.userOverride) {
+    return false;
   }
 
   // Finally allow based on script cludes and matches.

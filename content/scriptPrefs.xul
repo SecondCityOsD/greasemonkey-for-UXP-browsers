@@ -392,6 +392,12 @@
           </vbox>
 
           <checkbox id="user-override" label="&checkbox.grpOverride;"/>
+          <!-- Shown by scriptPrefs.js while the switch above is on and the
+               user has no include or match rules: the script then runs
+               nowhere, as in Tampermonkey. -->
+          <description id="user-override-runs-nowhere" class="prefs-pages-hint"
+            hidden="true" tooltiptext="&scriptPrefs.pages.runsNowhere.tooltip;"
+            >&scriptPrefs.pages.runsNowhere;</description>
         </groupbox>
       </vbox>
     </tabpanel>

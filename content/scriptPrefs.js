@@ -264,6 +264,24 @@ function populatePagesSection() {
   // Populate live counters next to each list header.  (Updated by the
   // <cludes> binding's own observer, but seed the initial value here.)
   updatePagesCounters();
+
+  gElm.userOverride.addEventListener("command", updateRunsNowhereNote, false);
+  document.getElementById("grp-user-pages")
+      .addEventListener("CludesChanged", updateRunsNowhereNote, false);
+  updateRunsNowhereNote();
+}
+
+/**
+ * With the script's own rules off and no include or match rules of the
+ * user's, the script runs nowhere (abstractScript.js matchesURL, as in
+ * Tampermonkey), which is easy to miss: a quiet note under the switch says
+ * so while the form shows it, before OK.
+ */
+function updateRunsNowhereNote() {
+  document.getElementById("user-override-runs-nowhere").hidden =
+      !gElm.userOverride.checked
+      || (gElm.userIncludes.pages.length > 0)
+      || (gElm.userMatches.pages.length > 0);
 }
 
 function updatePagesCounters() {

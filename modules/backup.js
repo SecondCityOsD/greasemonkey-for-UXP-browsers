@@ -1734,8 +1734,9 @@ function _normalizeImportedOptions(aRaw) {
  *   - The user's lists are imported as they are.
  *   - userOverride only when the script's own includes or matches were off
  *     AND the user has includes or matches of their own.  With none,
- *     userOverride means "run on every site": importing a single user
- *     exclude used to turn that on.
+ *     userOverride would leave the script running nowhere (it once meant
+ *     every site, and importing a single user exclude turned it on), so
+ *     the script's own rules stay on, with a note.
  *   - With userOverride, script @exclude rules the other manager kept are
  *     copied into the user excludes (keepScriptExcludes).
  *   - What can't be expressed keeps the script's own rules, with a note.

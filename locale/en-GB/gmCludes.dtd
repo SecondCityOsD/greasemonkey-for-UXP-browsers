@@ -54,6 +54,8 @@
 <!ENTITY scriptPrefs.pages.userHint         "These rules are added on top of the script's own.">
 <!ENTITY scriptPrefs.pages.scriptDeclaredHeader "Script-declared (read-only)">
 <!ENTITY scriptPrefs.pages.scriptHint       "From the script's @include / @match / @exclude.">
+<!ENTITY scriptPrefs.pages.runsNowhere         "Without included or matched pages of your own, this script runs nowhere.">
+<!ENTITY scriptPrefs.pages.runsNowhere.tooltip "With the script's own rules off, only your own included and matched pages count, as in Tampermonkey. Add one above, or untick the switch to use the script's rules again.">
 
 <!-- Permissions section field labels -->
 <!ENTITY scriptPrefs.label.grants           "Granted APIs">

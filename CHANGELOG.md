@@ -2,6 +2,9 @@
 
 #### Unreleased
 
+**Changed**
+- A script with its own rules off ("Disable this script's rules") and no included or matched pages of your own runs nowhere, as in Tampermonkey, instead of on every site (#30). Script Options shows a note under the switch while that is so
+
 **Fixed**
 - Options in the Add-ons Manager opens one Preferences window, not two
 
