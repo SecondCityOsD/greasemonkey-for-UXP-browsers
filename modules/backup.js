@@ -891,11 +891,10 @@ function _buildStorageJson(aScript) {
   try {
     let storage = getStorageBackForScript(aScript);
     // No .db on disk = the script never stored a value.  Bail before the
-    // lazy db getter would CREATE the file (and run its open-time VACUUM)
-    // as a side effect — an export must not mutate the profile.  Going
-    // through the module registry (instead of a private Back) also means
-    // the connection is shared with the live script and closed at
-    // shutdown rather than leaked.
+    // lazy db getter would CREATE the file as a side effect — an export
+    // must not mutate the profile.  Going through the module registry
+    // (instead of a private Back) also means the connection is shared
+    // with the live script and closed at shutdown rather than leaked.
     if (!storage.dbFile.exists()) {
       return null;
     }

@@ -48,11 +48,11 @@
  * should use getStorageBackForScript rather than a private Back: a second
  * connection to the same file is never needed.
  *
- * SQLite PRAGMA notes (see bug #1879):
- *   auto_vacuum=INCREMENTAL — reclaims free pages gradually rather than on VACUUM.
- *   journal_mode=MEMORY     — keeps the write-ahead journal in memory for speed.
+ * SQLite PRAGMA notes (see the db getter):
+ *   auto_vacuum=INCREMENTAL — space of deleted values is given back by
+ *                             incremental_vacuum at open, not a VACUUM.
+ *   journal_mode=MEMORY     — keeps the rollback journal in memory for speed.
  *   synchronous=OFF         — trades crash safety for performance (profile data only).
- *   wal_autocheckpoint=10   — checkpoints the WAL every 10 pages.
  */
 
 const EXPORTED_SYMBOLS = [
@@ -90,6 +90,9 @@ const CACHE_AFTER_N_GETS = 3;
 const CACHE_MAX_VALUE = 4096;
 /** Maximum number of entries in the in-memory value cache. */
 const CACHE_SIZE = 1024;
+
+/** PRAGMA auto_vacuum's value for incremental mode (0 none, 1 full). */
+const AUTO_VACUUM_INCREMENTAL = 2;
 
 // \\ // \\ // \\ // \\ // \\ // \\ // \\ // \\ // \\ // \\ // \\ // \\ // \\ //
 // ─── Shared value cache and change listeners ────────────────────────────────
@@ -431,6 +434,14 @@ function GM_ScriptStorageBack(aScript) {
  * applied, and the "scriptvals" table is created if it does not yet exist.
  * Subsequent accesses return the cached connection.
  *
+ * Opening never writes to a file whose values didn't change (#31): setting
+ * auto_vacuum writes to the file even when it already has that mode, and
+ * VACUUM rebuilds the whole file, so both happen only for a file not in
+ * incremental mode yet (a new one, or one from before that mode, see
+ * Greasemonkey #1879).  incremental_vacuum gives back the space of deleted
+ * values, which the VACUUM on every open used to do; it writes only when
+ * there is some.
+ *
  * @type {mozIStorageConnection}
  */
 Object.defineProperty(GM_ScriptStorageBack.prototype, "db", {
@@ -442,13 +453,23 @@ Object.defineProperty(GM_ScriptStorageBack.prototype, "db", {
       }
       this._db = Services.storage.openDatabase(this.dbFile);
 
-      // The auto_vacuum pragma has to be set before the table is created.
-      this._db.executeSimpleSQL("PRAGMA auto_vacuum = INCREMENTAL;");
-      this._db.executeSimpleSQL("PRAGMA incremental_vacuum(10);");
+      let stmt = this._db.createStatement("PRAGMA auto_vacuum");
+      let incremental;
+      try {
+        incremental = stmt.executeStep()
+            && (stmt.getInt32(0) == AUTO_VACUUM_INCREMENTAL);
+      } finally {
+        stmt.finalize();
+      }
+      let convert = !incremental && this._db.tableExists("scriptvals");
+      if (!incremental) {
+        // A new file takes the mode at once, as its table doesn't exist
+        // yet; an older one needs the VACUUM below.
+        this._db.executeSimpleSQL("PRAGMA auto_vacuum = INCREMENTAL;");
+      }
       this._db.executeSimpleSQL("PRAGMA journal_mode = MEMORY;");
       this._db.executeSimpleSQL("PRAGMA synchronous = OFF;");
       this._db.executeSimpleSQL("PRAGMA temp_store = MEMORY;");
-      this._db.executeSimpleSQL("PRAGMA wal_autocheckpoint = 10;");
 
       this._db.executeSimpleSQL(
           "CREATE TABLE IF NOT EXISTS scriptvals ("
@@ -456,10 +477,10 @@ Object.defineProperty(GM_ScriptStorageBack.prototype, "db", {
           + "value TEXT "
           + ")");
 
-      // See #1879.
-      // Run vacuum once manually to switch to the correct auto_vacuum mode
-      // for databases that were created with incorrect auto_vacuum.
-      this._db.executeSimpleSQL("VACUUM;");
+      if (convert) {
+        this._db.executeSimpleSQL("VACUUM;");
+      }
+      this._db.executeSimpleSQL("PRAGMA incremental_vacuum;");
     }
     return this._db;
   },

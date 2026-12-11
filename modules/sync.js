@@ -251,8 +251,8 @@ ScriptStore.prototype = {
 
       if (GM_prefRoot.getValue("sync.values")) {
         // The shared Back, not a private one: no second connection (each
-        // ran a full VACUUM and was never closed), and no .db created for
-        // a script that never stored anything.
+        // was never closed), and no .db created for a script that never
+        // stored anything.
         let storage = getStorageBackForScript(script);
         let totalSize = 0;
         let maxSize = GM_prefRoot.getValue("sync.values.maxSizePerScript");

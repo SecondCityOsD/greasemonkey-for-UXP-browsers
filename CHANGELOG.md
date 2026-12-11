@@ -7,6 +7,7 @@
 
 **Fixed**
 - Options in the Add-ons Manager opens one Preferences window, not two
+- A script's stored values file is no longer rewritten in every browser session; only a file from an older version is converted, once (#31)
 
 #### 3.10
 
