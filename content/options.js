@@ -108,7 +108,6 @@ function fillBadgeShow(elem) {
 
 function fillBadgeColor(elem) {
   var color = GM_prefRoot.getValue("toolbarBadge.color", BADGE_COLOR_DEFAULT);
-debugger;
 /** Current value when it's a #rrggbb colour, else the default. */
   return /^#[0-9a-f]{6}$/i.test(color)
          ? color.toLowerCase()
