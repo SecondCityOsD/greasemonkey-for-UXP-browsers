@@ -18,7 +18,7 @@
 <!ENTITY moveUp.accesskey "U">
 <!ENTITY newScript "Создать новый скрипт">
 <!ENTITY newScript.accesskey "C">
-<!ENTITY show "Показать содержащую папку">
+<!ENTITY show "Показать содержащий каталог">
 <!ENTITY show.accesskey "к">
 <!ENTITY sort.byExecution "Сортировать по порядку выполнения">
 <!ENTITY sort.byName "Сортировать по имени">
