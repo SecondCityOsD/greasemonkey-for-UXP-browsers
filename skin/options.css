@@ -16,6 +16,6 @@ cludes {
 A tab scrolls when the window is made shorter than its settings, instead of
 cutting them off with no way to reach the rest.
 */
-#options-tabbox > tabpanels > tabpanel {
+prefpane > vbox {
   overflow: auto;
 }

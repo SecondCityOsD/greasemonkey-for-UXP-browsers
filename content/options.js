@@ -21,34 +21,6 @@ Cu.import("chrome://greasemonkey-modules/content/util.js");
 
 const EDITOR_PATH_DEFAULT = "[Scratchpad]";
 
-// Preferences is modeless (GM_util.openOptions marks its copies), so the
-// browser stays usable while it's open.  about:addons opens it that way
-// too; any other opener (another add-on, say) opens add-on options as the
-// platform does, modal unless browser.preferences.instantApply is on, and
-// such a copy hands over before it's ever shown.
-if (!GM_isModelessOptions()) {
-  GM_handOverToModelessOptions();
-}
-
-function GM_isModelessOptions() {
-  let args = window.arguments;
-  return !!(args && args[0] && args[0].modeless);
-}
-
-/**
- * Closes this copy and opens the modeless one just after: on a module's
- * timer, which outlives this window, and once this one is gone, or closing
- * it would bring the browser back in front.  Without a browser window to
- * open it from, this copy just stays.
- */
-function GM_handOverToModelessOptions() {
-  if (!Services.wm.getMostRecentWindow("navigator:browser")) {
-    return undefined;
-  }
-  GM_util.timeout(GM_util.openOptions, 150);
-  window.close();
-}
-
 // PARKED for 3.9 (scheduled backups): GM_pickedBackupFolder plus the backup
 // load/save blocks and the handlers below are disabled together with the
 // Backups groupbox in options.xul and the scheduler in the service.
@@ -64,34 +36,23 @@ function GM_getEditor() {
 }
 
 function GM_loadOptions() {
-  let intervalUpdatesInDays = parseInt(
-      GM_prefRoot.getValue("update.intervalDays"), 10);
-  intervalUpdatesInDays =
-      (isNaN(intervalUpdatesInDays) || (intervalUpdatesInDays < 0))
-          ? 1
-          : Math.min(intervalUpdatesInDays, 365);
-  document.getElementById("interval-update-value")
-      .value = intervalUpdatesInDays;
-  document.getElementById("secure-update")
-      .checked = GM_prefRoot.getValue("requireSecureUpdates");
-  document.getElementById("disable-update")
-      .checked = GM_prefRoot.getValue("requireDisabledScriptsUpdates");
-  document.getElementById("timeout-update")
-      .checked = GM_prefRoot.getValue("requireTimeoutUpdates");
+  let intervalUpdatesInDays = GM_prefRoot.getValue("update.intervalDays");
+  if (intervalUpdatesInDays < 0 || intervalUpdatesInDays > 365) {
+    GM_prefRoot.setValue( "update.intervalDays"
+                        , Math.max(Math.min(intervalUpdatesInDays, 365), 1)
+                        );
+  }
   let timeoutUpdatesInSeconds = GM_prefRoot.getValue("timeoutUpdatesInSeconds");
-  timeoutUpdatesInSeconds = isNaN(parseInt(timeoutUpdatesInSeconds, 10))
-      ? GM_CONSTANTS.scriptUpdateTimeoutDefault
-      : parseInt(timeoutUpdatesInSeconds, 10);
-  timeoutUpdatesInSeconds = (((timeoutUpdatesInSeconds >= 1)
-      && (timeoutUpdatesInSeconds <= GM_CONSTANTS.scriptUpdateTimeoutMax))
-      ? timeoutUpdatesInSeconds : GM_CONSTANTS.scriptUpdateTimeoutDefault);
+  if ( timeoutUpdatesInSeconds < GM_CONSTANTS.scriptUpdateTimeoutMin
+    || timeoutUpdatesInSeconds > GM_CONSTANTS.scriptUpdateTimeoutMax
+     )
+  {
+    GM_prefRoot.setValue("timeoutUpdatesInSeconds", GM_CONSTANTS.scriptUpdateTimeoutDefault);
+  }
   let timeoutUpdateValueElm = document.getElementById("timeout-update-value");
-  timeoutUpdateValueElm
-      .setAttribute("min", GM_CONSTANTS.scriptUpdateTimeoutMin);
-  timeoutUpdateValueElm
-      .setAttribute("max", GM_CONSTANTS.scriptUpdateTimeoutMax);
-  timeoutUpdateValueElm
-      .value = timeoutUpdatesInSeconds;
+  timeoutUpdateValueElm.setAttribute("min", GM_CONSTANTS.scriptUpdateTimeoutMin);
+  timeoutUpdateValueElm.setAttribute("max", GM_CONSTANTS.scriptUpdateTimeoutMax);
+
   document.getElementById("check-sync")
       .setAttribute("label", document.getElementById("check-sync")
       .getAttribute("label")
@@ -100,46 +61,12 @@ function GM_loadOptions() {
           ? "Firefox"
           : "$&")
       ));
-  document.getElementById("check-sync")
-      .checked = GM_prefRoot.getValue("sync.enabled");
   GM_getEditor();
-  document.getElementById("global-excludes")
-      .pages = GM_util.getService().config.globalExcludes;
-  document.getElementById("new-script-remove-unused")
-      .checked = GM_prefRoot.getValue("newScript.removeUnused");
-  document.getElementById("new-script-template")
-      .value = GM_prefRoot.getValue("newScript.template");
   // PARKED for 3.9 (scheduled backups): backup pref load removed here.
 
   // Localised first, so the menulist shows its item's translated label.
   GM_localizeOptions();
-  document.getElementById("notify-updates")
-      .checked = !GM_prefRoot.getValue("notification.muted.script.updated",
-          false);
-  let badgeShow = GM_prefRoot.getValue("toolbarBadge.show", "unique");
-  document.getElementById("badge-show").value =
-      (BADGE_SHOW_VALUES.indexOf(badgeShow) != -1) ? badgeShow : "unique";
-  document.getElementById("badge-color").value = GM_badgeColor(
-      GM_prefRoot.getValue("toolbarBadge.color", BADGE_COLOR_DEFAULT));
   GM_syncBadgeControls();
-  document.getElementById("http-only-cookies")
-      .checked = GM_prefRoot.getValue("api.GM_cookie.exposeHttpOnly", false);
-  document.getElementById("download-browser-api")
-      .checked = GM_prefRoot.getValue("api.GM_download.browserApi", false);
-  document.getElementById("scratchpad-enhanced")
-      .checked = GM_prefRoot.getValue("scratchpad.enhanced", true);
-  document.getElementById("menu-auto-reload")
-      .checked = GM_prefRoot.getValue("toolbarMenu.autoReload", false);
-  let menuDisabled = GM_prefRoot.getValue(
-      "toolbarMenu.disabledScripts", "show");
-  document.getElementById("menu-disabled").value =
-      (MENU_DISABLED_VALUES.indexOf(menuDisabled) != -1)
-          ? menuDisabled : "show";
-  // Anything else is read as the default, "page" (sandbox.js scriptRealm),
-  // so it shows as that.
-  document.getElementById("inject-into").value =
-      (GM_prefRoot.getValue("injectInto.default", "page") == "content")
-          ? "content" : "page";
 }
 
 /** How the toolbar menu can list the page's disabled scripts. */
@@ -166,10 +93,33 @@ function GM_openInjectionModesHelp() {
 const BADGE_SHOW_VALUES = ["none", "total", "unique"];
 const BADGE_COLOR_DEFAULT = "#d90000";
 
-/** aColor when it's a #rrggbb colour, else the default. */
-function GM_badgeColor(aColor) {
-  return /^#[0-9a-f]{6}$/i.test(aColor)
-      ? aColor.toLowerCase() : BADGE_COLOR_DEFAULT;
+function fillGlobalExcludes() {
+  document.getElementById("global-excludes").pages
+  = GM_util.getService().config.globalExcludes;
+}
+
+function fillDisabledScripts(elem) {
+  return MENU_DISABLED_VALUES.indexOf(elem.value) < 0 ? "show" : undefined;
+}
+
+function fillBadgeShow(elem) {
+  return BADGE_SHOW_VALUES.indexOf(elem.value) < 0 ? "unique" : undefined;
+}
+
+function fillBadgeColor(elem) {
+  var color = GM_prefRoot.getValue("toolbarBadge.color", BADGE_COLOR_DEFAULT);
+debugger;
+/** Current value when it's a #rrggbb colour, else the default. */
+  return /^#[0-9a-f]{6}$/i.test(color)
+         ? color.toLowerCase()
+         : BADGE_COLOR_DEFAULT;
+}
+
+function fillInjectInto(elem) {
+  const CONTENT = "content";
+  // Anything else is read as the default, "page" (sandbox.js scriptRealm),
+  // so it shows as that.
+  return elem.value == CONTENT ? CONTENT : "page";
 }
 
 /** The colour means nothing without a badge. */
@@ -262,43 +212,12 @@ function GM_getBackupFolder() {
 */
 
 function GM_saveOptions() {
-  let intervalUpdatesInDays = parseInt(
-      document.getElementById("interval-update-value").value, 10);
-  intervalUpdatesInDays =
-      (isNaN(intervalUpdatesInDays) || (intervalUpdatesInDays < 0))
-          ? 1
-          : Math.min(intervalUpdatesInDays, 365);
-  GM_prefRoot.setValue("update.intervalDays", intervalUpdatesInDays);
-  GM_prefRoot.setValue("requireSecureUpdates",
-      !!document.getElementById("secure-update").checked);
-  GM_prefRoot.setValue("requireDisabledScriptsUpdates",
-      !!document.getElementById("disable-update").checked);
-  GM_prefRoot.setValue("requireTimeoutUpdates",
-      !!document.getElementById("timeout-update").checked);
-  GM_prefRoot.setValue("timeoutUpdatesInSeconds",
-      parseInt(document.getElementById("timeout-update-value").value, 10));
-  GM_prefRoot.setValue("sync.enabled",
-      !!document.getElementById("check-sync").checked);
   GM_util.getService().config.globalExcludes =
       document.getElementById("global-excludes").pages;
-  GM_prefRoot.setValue("newScript.removeUnused",
-      !!document.getElementById("new-script-remove-unused").checked);
-  GM_prefRoot.setValue("newScript.template",
-      document.getElementById("new-script-template").value);
-  GM_prefRoot.setValue("notification.muted.script.updated",
-      !document.getElementById("notify-updates").checked);
   GM_prefRoot.setValue("toolbarBadge.show",
       document.getElementById("badge-show").value);
   GM_prefRoot.setValue("toolbarBadge.color",
-      GM_badgeColor(document.getElementById("badge-color").value));
-  GM_prefRoot.setValue("api.GM_cookie.exposeHttpOnly",
-      !!document.getElementById("http-only-cookies").checked);
-  GM_prefRoot.setValue("api.GM_download.browserApi",
-      !!document.getElementById("download-browser-api").checked);
-  GM_prefRoot.setValue("scratchpad.enhanced",
-      !!document.getElementById("scratchpad-enhanced").checked);
-  GM_prefRoot.setValue("toolbarMenu.autoReload",
-      !!document.getElementById("menu-auto-reload").checked);
+      document.getElementById("badge-color").value);
   GM_prefRoot.setValue("toolbarMenu.disabledScripts",
       document.getElementById("menu-disabled").value);
   GM_prefRoot.setValue("injectInto.default",
