@@ -19,3 +19,7 @@ cutting them off with no way to reach the rest.
 #options-tabbox > tabpanels > tabpanel {
   overflow: auto;
 }
+
+prefpane {
+  padding-bottom: 0;
+}
