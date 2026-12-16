@@ -21,6 +21,34 @@ Cu.import("chrome://greasemonkey-modules/content/util.js");
 
 const EDITOR_PATH_DEFAULT = "[Scratchpad]";
 
+// Preferences is modeless (GM_util.openOptions marks its copies), so the
+// browser stays usable while it's open.  about:addons opens it that way
+// too; any other opener (another add-on, say) opens add-on options as the
+// platform does, modal unless browser.preferences.instantApply is on, and
+// such a copy hands over before it's ever shown.
+if (!GM_isModelessOptions()) {
+  GM_handOverToModelessOptions();
+}
+
+function GM_isModelessOptions() {
+  let args = window.arguments;
+  return !!(args && args[0] && args[0].modeless);
+}
+
+/**
+ * Closes this copy and opens the modeless one just after: on a module's
+ * timer, which outlives this window, and once this one is gone, or closing
+ * it would bring the browser back in front.  Without a browser window to
+ * open it from, this copy just stays.
+ */
+function GM_handOverToModelessOptions() {
+  if (!Services.wm.getMostRecentWindow("navigator:browser")) {
+    return undefined;
+  }
+  GM_util.timeout(GM_util.openOptions, 150);
+  window.close();
+}
+
 // PARKED for 3.9 (scheduled backups): GM_pickedBackupFolder plus the backup
 // load/save blocks and the handlers below are disabled together with the
 // Backups groupbox in options.xul and the scheduler in the service.
