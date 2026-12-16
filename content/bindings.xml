@@ -256,7 +256,6 @@
         if (this == document.getElementById("global-excludes")) {
           document.getElementById("global-excludes-count")
               .style.display = "block";
-          }
         }
       </constructor>
 

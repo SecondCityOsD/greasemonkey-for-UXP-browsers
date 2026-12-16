@@ -91,7 +91,12 @@ function GM_openInjectionModesHelp() {
 /** What the toolbar badge can count ("none" hides it), and its colour as
  *  in defaults/preferences, for a stored value that isn't #rrggbb. */
 const BADGE_SHOW_VALUES = ["none", "total", "unique"];
+const INJECT_INTO_VALUES = ["content", "page"];
 const BADGE_COLOR_DEFAULT = "#d90000";
+
+function getPrefVal(elem) {
+  return document.getElementById(elem.getAttribute("preference")).valueFromPreferences;
+}
 
 function fillGlobalExcludes() {
   document.getElementById("global-excludes").pages
@@ -99,26 +104,23 @@ function fillGlobalExcludes() {
 }
 
 function fillDisabledScripts(elem) {
-  return MENU_DISABLED_VALUES.indexOf(elem.value) < 0 ? "show" : undefined;
+  return MENU_DISABLED_VALUES.indexOf(getPrefVal(elem)) < 0 ? "show" : undefined;
 }
 
 function fillBadgeShow(elem) {
-  return BADGE_SHOW_VALUES.indexOf(elem.value) < 0 ? "unique" : undefined;
+  return BADGE_SHOW_VALUES.indexOf(getPrefVal(elem)) < 0 ? "unique" : undefined;
 }
 
 function fillBadgeColor(elem) {
-  var color = GM_prefRoot.getValue("toolbarBadge.color", BADGE_COLOR_DEFAULT);
+  var color = getPrefVal(elem).toLowerCase();
 /** Current value when it's a #rrggbb colour, else the default. */
-  return /^#[0-9a-f]{6}$/i.test(color)
-         ? color.toLowerCase()
+  return /^#[0-9a-f]{6}$/.test(color)
+         ? color
          : BADGE_COLOR_DEFAULT;
 }
 
 function fillInjectInto(elem) {
-  const CONTENT = "content";
-  // Anything else is read as the default, "page" (sandbox.js scriptRealm),
-  // so it shows as that.
-  return elem.value == CONTENT ? CONTENT : "page";
+  return INJECT_INTO_VALUES.indexOf(getPrefVal(elem)) < 0 ? "page" : undefined;
 }
 
 /** The colour means nothing without a badge. */
