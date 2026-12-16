@@ -241,7 +241,6 @@
             oncommand="_onRemovePage();"
             disabled="true" />
           <xul:label id="global-excludes-count" value="" />
-          <xul:resizer id="resizer" dir="right" />
           <xul:spacer flex="1" />
         </xul:vbox>
       </xul:hbox>
@@ -257,9 +256,6 @@
         if (this == document.getElementById("global-excludes")) {
           document.getElementById("global-excludes-count")
               .style.display = "block";
-          if (this._environment.osWindows) {
-            document.getElementById("resizer").style.display = "block";
-          }
         }
       </constructor>
 

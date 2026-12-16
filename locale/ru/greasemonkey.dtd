@@ -27,7 +27,7 @@
 <!ENTITY menu.show "Показать код скрипта">
 <!ENTITY menu.show.accesskey "о">
 <!ENTITY menu.webSites "Web-сайты">
-<!ENTITY menu.webSites.accesskey "W">
+<!ENTITY menu.webSites.accesskey "й">
 <!ENTITY menu.webSites.getUserScripts "Скачать скрипты">
 <!--
 <!ENTITY menu.webSites.greasespot "Блог Greasespot">
@@ -89,7 +89,7 @@
 <!ENTITY options.backups           "Резервные копии">
 <!ENTITY intervalBackups           "Делать копии всех скриптов каждые">
 <!ENTITY intervalBackupsUnits      "дней; 0 - не делать">
-<!ENTITY backupsFolder             "Папка:">
+<!ENTITY backupsFolder             "Каталог:">
 <!ENTITY backupsBrowse             "Выбор...">
 <!ENTITY backupsKeep               "Оставлять">
 <!ENTITY backupsKeepUnits          "новейших копий">

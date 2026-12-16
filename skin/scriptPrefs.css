@@ -14,10 +14,6 @@ cludes {
   min-width: 320px;
 }
 
-#resizer {
-  display: none;
-}
-
 /* ─── Top-level dialog layout ─────────────────────────────────────────── */
 
 #prefs-tabbox {

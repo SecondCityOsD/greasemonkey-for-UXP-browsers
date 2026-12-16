@@ -1,4 +1,7 @@
 <?xml version="1.0"?>
+<?xml-stylesheet href="chrome://global/skin/global.css"?>
+<?xml-stylesheet href="chrome://greasemonkey/skin/bindings.css"?>
+<?xml-stylesheet href="chrome://greasemonkey/skin/options.css"?>
 
 <!DOCTYPE prefwindow [
   <!ENTITY % browserDTD SYSTEM
@@ -12,13 +15,7 @@
   %greasemonkeyDTD;
 ]>
 
-<?xml-stylesheet href="chrome://global/skin/global.css"
-  type="text/css"?>
-<?xml-stylesheet href="chrome://greasemonkey/skin/bindings.css"
-  type="text/css"?>
-<?xml-stylesheet href="chrome://greasemonkey/skin/options.css"
-  type="text/css"?>
-<dialog xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+<prefwindow xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
   xmlns:html="http://www.w3.org/1999/xhtml"
   buttons="accept,cancel"
   id="greasemonkey-options-dialog"
@@ -26,19 +23,34 @@
   title="Greasemonkey - &preferencesCmd2.label;"
   onload="GM_loadOptions();"
   ondialogaccept="GM_saveOptions();"
-  ondialogcancel="close();"
   persist="screenX screenY"
   flex="1">
-
-<script type="application/x-javascript"
-  src="chrome://greasemonkey/content/options.js" />
-
-<dialogheader title="Greasemonkey" description="&preferencesCmd2.label;" />
 
 <!-- General holds what Preferences had up to 3.9; Advanced the settings
      added in 3.10, so the window stays its old height.  Labels without an
      entity come from greasemonkey.properties (options.js); the English
      here is their fallback. -->
+<prefpane flex="1">
+  <preferences>
+    <preference id="UpdateInterval" name="extensions.greasemonkey.update.intervalDays" type="int"/>
+    <preference id="requireHTTPS" name="extensions.greasemonkey.requireSecureUpdates" type="bool"/>
+    <preference id="updateDisabled" name="extensions.greasemonkey.requireDisabledScriptsUpdates" type="bool"/>
+    <preference id="timeoutUpdate" name="extensions.greasemonkey.requireTimeoutUpdates" type="bool"/>
+    <preference id="timeoutUpdateSecs" name="extensions.greasemonkey.timeoutUpdatesInSeconds" type="int"/>
+    <preference id="Sync" name="extensions.greasemonkey.sync.enabled" type="bool"/>
+    <preference id="globExcl" name="extensions.greasemonkey.globalExcludes" type="string"/>
+    <preference id="removeUnused" name="extensions.greasemonkey.newScript.removeUnused" type="bool"/>
+    <preference id="scriptTemplate" name="extensions.greasemonkey.newScript.template" type="string"/>
+    <preference id="notifyUpdates" name="extensions.greasemonkey.notification.muted.script.updated" type="bool" inverted="true" />
+    <preference id="autoReload" name="extensions.greasemonkey.toolbarMenu.autoReload" type="bool" />
+    <preference id="disabledScripts" name="extensions.greasemonkey.toolbarMenu.disabledScripts" type="string" />
+    <preference id="badgeShow" name="extensions.greasemonkey.toolbarBadge.show" type="string" />
+    <preference id="badgeColor" name="extensions.greasemonkey.toolbarBadge.color" type="string" />
+    <preference id="injectInto" name="extensions.greasemonkey.injectInto.default" type="string" />
+    <preference id="HTTPCookies" name="extensions.greasemonkey.api.GM_cookie.exposeHttpOnly" type="bool" />
+    <preference id="downloadAPI" name="extensions.greasemonkey.api.GM_download.browserApi" type="bool" />
+    <preference id="enhanceScratchpad" name="extensions.greasemonkey.scratchpad.enhanced" type="bool" />
+  </preferences>
 <tabbox id="options-tabbox" flex="1">
 <tabs>
   <tab id="options-tab-general" label="General" />
@@ -51,20 +63,20 @@
     <hbox id="interval-update-box" align="center">
       <label value="&intervalUpdates;" />
       <textbox id="interval-update-value" type="number" min="0" max="365"
-        increment="1" size="3" />
+        increment="1" size="3" preference="UpdateInterval" />
       <label value="&intervalUpdatesUnits;" />
       <button id="update-check-now" label="&updatesCheckNow;"
         oncommand="GM_checkUpdatesNow();" />
     </hbox>
-    <checkbox id="secure-update" label="&requireSecureUpdates;" />
-    <checkbox id="disable-update" label="&requireDisabledScriptsUpdates;" />
-    <checkbox id="timeout-update" label="&requireTimeoutUpdates;" />
+    <checkbox id="secure-update" label="&requireSecureUpdates;" preference="requireHTTPS" />
+    <checkbox id="disable-update" label="&requireDisabledScriptsUpdates;" preference="updateDisabled" />
+    <checkbox id="timeout-update" label="&requireTimeoutUpdates;" preference="timeoutUpdate" />
     <hbox id="timeout-update-box" align="center">
       <label id="timeout-update-value-label" value="&timeoutUpdatesUnits;" />
       <textbox id="timeout-update-value" type="number" min="1" max="60"
-        increment="1" size="2" />
-      </hbox>
-    <checkbox id="check-sync" label="&enableSync;" />
+        increment="1" size="2" preference="timeoutUpdateSecs" />
+    </hbox>
+    <checkbox id="check-sync" label="&enableSync;" preference="Sync" />
   </groupbox>
 
   <!-- PARKED for 3.9: scheduled-backup UI needs fine-tuning before release.
@@ -108,36 +120,36 @@
         label="&options.defaultEditor;" />
     </hbox>
   </groupbox>
-
   <groupbox flex="2">
     <caption label="&options.globalExcludes;" />
-    <cludes id="global-excludes" flex="1" />
+    <cludes id="global-excludes" flex="1" preference-editable="true"
+      preference="globExcl" onsyncfrompreference="fillGlobalExcludes();" />
   </groupbox>
-
   <groupbox flex="1">
     <caption label="&options.newScript.template;" />
     <checkbox id="new-script-remove-unused"
-      label="&options.newScript.removeUnused;" />
+      label="&options.newScript.removeUnused;" preference="removeUnused" />
     <textbox id="new-script-template"
-      multiline="true" rows="5" flex="1" wrap="off" />
+      multiline="true" rows="5" flex="1" wrap="off" preference="scriptTemplate" />
   </groupbox>
 </tabpanel>
-
 <tabpanel orient="vertical">
   <groupbox>
     <caption id="notifications-caption" label="Notifications" />
     <!-- The "… updated successfully" message; its "Never show again"
          sets the same pref (notification.muted.script.updated). -->
-    <checkbox id="notify-updates" label="Notify script updates" />
+    <checkbox id="notify-updates" label="Notify script updates" preference="notifyUpdates" />
   </groupbox>
   <groupbox>
     <caption id="toolbar-button-caption" label="Toolbar button" />
     <checkbox id="menu-auto-reload"
+      preference="autoReload"
       label="Reload current tab after switching on/off a script from menu" />
     <hbox align="center">
       <label id="menu-disabled-label" value="Disabled scripts:"
         control="menu-disabled" />
       <menulist id="menu-disabled"
+        preference="disabledScripts" onsyncfrompreference="return fillDisabledScripts(this);"
         tooltiptext="How the menu lists this page's disabled scripts: among the others, in a group after them, or not at all.">
         <menupopup>
           <menuitem id="menu-disabled-show" value="show" label="show" />
@@ -148,7 +160,8 @@
     </hbox>
     <hbox align="center">
       <label id="badge-show-label" value="Badge:" control="badge-show" />
-      <menulist id="badge-show" oncommand="GM_syncBadgeControls();">
+      <menulist id="badge-show" oncommand="GM_syncBadgeControls();"
+          preference="badgeShow" onsyncfrompreference="return fillBadgeShow(this);">
         <menupopup>
           <menuitem id="badge-show-none" value="none" label="none" />
           <menuitem id="badge-show-total" value="total"
@@ -158,7 +171,8 @@
         </menupopup>
       </menulist>
       <label id="badge-color-label" value="Color:" />
-      <html:input id="badge-color" type="color" />
+      <html:input id="badge-color" type="color" preference-editable="true"
+        preference="badgeColor" onsyncfrompreference="return fillBadgeColor(this);" />
     </hbox>
   </groupbox>
   <groupbox>
@@ -170,7 +184,7 @@
     <hbox align="center">
       <label id="inject-into-label" value="Injection mode:"
         control="inject-into" />
-      <menulist id="inject-into">
+      <menulist id="inject-into" preference="injectInto" onsyncfrompreference="return fillInjectInto(this);">
         <menupopup>
           <menuitem id="inject-into-content" value="content" label="content" />
           <menuitem id="inject-into-page" value="page" label="page" />
@@ -182,6 +196,7 @@
     </hbox>
     <!-- The tooltip on both lines, as in Violentmonkey. -->
     <checkbox id="http-only-cookies"
+      preference="HTTPCookies"
       label="Allow GM_cookie to access HTTP-only cookies"
       tooltiptext="When enabled, scripts can read and write cookies with the HTTP-only flag. This allows scripts to access cookies that cannot be accessed via JavaScript. Use with caution as it may pose security risks." />
     <description id="http-only-cookies-note"
@@ -189,15 +204,20 @@
       tooltiptext="When enabled, scripts can read and write cookies with the HTTP-only flag. This allows scripts to access cookies that cannot be accessed via JavaScript. Use with caution as it may pose security risks."
       >(only for scripts with this option enabled in their settings)</description>
     <checkbox id="download-browser-api" label="Use browser download API"
+      preference="downloadAPI"
       tooltiptext="Allows scripts to save files into subfolders inside your downloads directory and shows download progress in the Downloads window." />
   </groupbox>
   <groupbox>
     <caption id="scratchpad-caption" label="Scratchpad" />
     <checkbox id="scratchpad-enhanced" label="Enhance the Scratchpad editor"
+      preference="enhanceScratchpad"
       tooltiptext="When Scratchpad edits a user script: its name in the title, a summary of its metadata above the code, code folding, hints as you type, its warnings when you save, and Options, View and Open Folder buttons. Unticked, Scratchpad is as it always was. Applies to Scratchpad windows opened afterwards." />
   </groupbox>
 </tabpanel>
 </tabpanels>
 </tabbox>
+</prefpane>
 
-</dialog>
+<script src="options.js" />
+
+</prefwindow>

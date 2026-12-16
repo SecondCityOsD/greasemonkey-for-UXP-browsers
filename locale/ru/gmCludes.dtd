@@ -4,7 +4,7 @@
 <!ENTITY button.addUserMatch "Добавить в пользовательские @match">
 <!ENTITY button.edit "Изменить...">
 <!ENTITY button.remove "Удалить">
-<!ENTITY checkbox.grpOverride "Отключить заданные в скрипте правила и использовать только эти">
+<!ENTITY checkbox.grpOverride "Отключить заданные в скрипте адреса и использовать только эти">
 <!ENTITY label.grpExcluded "Адреса @exclude">
 <!ENTITY label.grpIncluded "Адреса @include">
 <!ENTITY label.grpMatched "Адреса @match">
@@ -15,7 +15,7 @@
 <!ENTITY promptForNewPage.title "Добавление страницы">
 <!ENTITY scriptPrefs.tab.settings           "Параметры скрипта">
 <!ENTITY scriptPrefs.tab.values             "Значения">
-<!ENTITY scriptPrefs.tab.externals          "Externals">
+<!ENTITY scriptPrefs.tab.externals          "Внешние файлы">
 
 <!-- Section captions in the Settings tab -->
 <!ENTITY scriptPrefs.section.metadata       "Метаданные">
@@ -52,10 +52,10 @@
 
 <!-- Pages section sub-headers -->
 <!ENTITY scriptPrefs.pages.userHint         "Эти правила добавляются перед имеющимися в скрипте.">
-<!ENTITY scriptPrefs.pages.scriptDeclaredHeader "Script-declared (read-only)">
-<!ENTITY scriptPrefs.pages.scriptHint       "From the script's @include / @match / @exclude.">
-<!ENTITY scriptPrefs.pages.runsNowhere         "Without included or matched pages of your own, this script runs nowhere.">
-<!ENTITY scriptPrefs.pages.runsNowhere.tooltip "With the script's own rules off, only your own included and matched pages count, as in Tampermonkey. Add one above, or untick the switch to use the script's rules again.">
+<!ENTITY scriptPrefs.pages.scriptDeclaredHeader "Задано в скрипте (только просмотр)">
+<!ENTITY scriptPrefs.pages.scriptHint       "Из @include / @match / @exclude скрипта.">
+<!ENTITY scriptPrefs.pages.runsNowhere         "При отсутствии заданных вами адресов этот скрипт не будет запускаться нигде.">
+<!ENTITY scriptPrefs.pages.runsNowhere.tooltip "Если заданные в скрипте адреса отключены, используются только заданные вами, как в Tampermonkey. Или задайте хотя бы одно правило, или снимите эту галочку, чтобы использовались адреса из скрипта.">
 
 <!-- Permissions section field labels -->
 <!ENTITY scriptPrefs.label.grants           "Использует API">
@@ -74,19 +74,19 @@
 <!ENTITY scriptPrefs.values.empty           "У этого скрипта нет сохранённых значений.">
 
 <!-- Externals tab: the script's @require and @resource files -->
-<!ENTITY scriptPrefs.externals.type        "Type">
-<!ENTITY scriptPrefs.externals.address     "Address">
-<!ENTITY scriptPrefs.externals.size        "Size">
-<!ENTITY scriptPrefs.externals.state       "State">
-<!ENTITY scriptPrefs.externals.integrity   "Integrity">
-<!ENTITY scriptPrefs.externals.view        "View">
-<!ENTITY scriptPrefs.externals.view.tooltip "Shows the downloaded copy, read-only, in a browser tab.">
-<!ENTITY scriptPrefs.externals.copyAddress "Copy Address">
-<!ENTITY scriptPrefs.externals.downloadAgain "Download Again">
-<!ENTITY scriptPrefs.externals.downloadAgain.tooltip "Downloads the files again from their addresses, checking any pinned hash. This also repairs a script whose files are missing.">
-<!ENTITY scriptPrefs.externals.empty       "This script uses no @require or @resource files.">
+<!ENTITY scriptPrefs.externals.type         "Тип">
+<!ENTITY scriptPrefs.externals.address      "Адрес">
+<!ENTITY scriptPrefs.externals.size         "Размер">
+<!ENTITY scriptPrefs.externals.state        "Состояние">
+<!ENTITY scriptPrefs.externals.integrity    "Целостность">
+<!ENTITY scriptPrefs.externals.view         "Просмотр">
+<!ENTITY scriptPrefs.externals.view.tooltip "Просмотр загруженной копии во вкладке браузера.">
+<!ENTITY scriptPrefs.externals.copyAddress  "Копировать адрес">
+<!ENTITY scriptPrefs.externals.downloadAgain "Загрузить снова">
+<!ENTITY scriptPrefs.externals.downloadAgain.tooltip "Повторно загружает файлы, проверяя хеши, если они заданы. Это восстанавливает скрипты, у которых есть не все файлы.">
+<!ENTITY scriptPrefs.externals.empty        "Этот скрипт не использует файлы из @require и @resource.">
 <!ENTITY scriptPrefs.label.noFramesTooltip  "Если выбрано, скрипт будет обрабатывать только верхний уровень страницы и пропускать содержащиеся в ней фреймы. Соответствует директиве метаданных @noframes.">
-<!ENTITY scriptPrefs.label.noFramesTooltip.short "@noframes — skip iframes / child frames">
+<!ENTITY scriptPrefs.label.noFramesTooltip.short "@noframes — пропускать iframes и фреймы">
 <!ENTITY scriptPrefs.label.metaSize          "Размер">
 <!ENTITY scriptPrefs.button.ok              "ОК">
 <!ENTITY scriptPrefs.button.cancel          "Отмена">
