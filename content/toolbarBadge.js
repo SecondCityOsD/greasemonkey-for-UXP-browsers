@@ -24,7 +24,7 @@ GM_ToolbarBadge.HTML_NS = "http://www.w3.org/1999/xhtml";
 GM_ToolbarBadge.CACHE_SIZE = 24;
 /** The pill's colour unless Preferences sets another: the platform's own
  *  badge red (as defaults/preferences has it). */
-GM_ToolbarBadge.FILL = "#d90000";
+GM_ToolbarBadge.FILL = GM_prefRoot.getDefaultValue("toolbarBadge.color");
 
 /**
  * Shows aCount in the corner of aButton's icon, or the plain icon at 0.

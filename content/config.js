@@ -43,7 +43,11 @@ function Config() {
   this._journal = [];
   this._journalFile = GM_util.scriptDir();
   this._journalFile.append(IMPORT_JOURNAL_NAME);
-  this._globalExcludes = JSON.parse(GM_prefRoot.getValue("globalExcludes"));
+  try {
+    this._globalExcludes = JSON.parse(GM_prefRoot.getValue("globalExcludes"));
+  } catch (e) {
+    this._globalExcludes = JSON.parse(GM_prefRoot.getDefaultValue("globalExcludes"));
+  }
   this._observers = [];
   // Populated by _scanOrphans() during initialize(); each entry is
   // { basedir, userJsFile, path } describing a <profile>/gm_scripts/
