@@ -40,9 +40,10 @@ Cu.import("chrome://greasemonkey-modules/content/constants.js");
 function GM_PrefManager(aStartPoint) {
   aStartPoint = "extensions.greasemonkey." + (aStartPoint || "");
 
-  this.pref = Cc["@mozilla.org/preferences-service;1"]
-      .getService(Ci.nsIPrefService)
-      .getBranch(aStartPoint);
+  var service = Cc["@mozilla.org/preferences-service;1"]
+                .getService(Ci.nsIPrefService);
+  this.pref = service.getBranch(aStartPoint);
+  this.defPref = service.getDefaultBranch(aStartPoint);
 
   this.observers = new Map();
 };
@@ -74,35 +75,48 @@ GM_PrefManager.prototype.listValues = function () {
 };
 
 /**
- * Returns the value of a preference, or aDefaultValue if it does not exist.
+ * Returns the value of a preference from a given preference branch, or
+ * defaultValue if it does not exist, or null if defaultValue was not provided.
+ *
+ * @param {nsIPrefBranch} prefBranch - Preferences branch object.
+ * @param {string} prefName       - Preference name relative to this branch.
+ * @param {*}      [defaultValue] - Value to return when the pref is missing.
+ * @returns {boolean|number|string|null}
+ */
+let getValue = function (prefBranch, prefName, defaultValue) {
+  try {
+    switch (prefBranch.getPrefType(prefName)) {
+      case prefBranch.PREF_STRING:
+        return prefBranch.getComplexValue(
+            prefName, this.nsISupportsString).data;
+      case prefBranch.PREF_BOOL:
+        return prefBranch.getBoolPref(prefName);
+      case prefBranch.PREF_INT:
+        return prefBranch.getIntPref(prefName);
+    }
+  } catch (e) {}
+  return arguments.length >= 3 ? defaultValue : null;
+}
+
+/**
+ * Returns the value of a preference, aDefaultValue if it does not exist.
  *
  * @param {string} aPrefName      - Preference name relative to this branch.
  * @param {*}      [aDefaultValue] - Value to return when the pref is missing.
  * @returns {boolean|number|string|null}
  */
 GM_PrefManager.prototype.getValue = function (aPrefName, aDefaultValue) {
-  let prefType = this.pref.getPrefType(aPrefName);
+  return getValue.call(this, this.pref, aPrefName, aDefaultValue);
+};
 
-  // underlying preferences object throws an exception if pref doesn't exist
-  if (prefType == this.pref.PREF_INVALID) {
-    return aDefaultValue;
-  }
-
-  try {
-    switch (prefType) {
-      case this.pref.PREF_STRING:
-        return this.pref.getComplexValue(
-            aPrefName, this.nsISupportsString).data;
-      case this.pref.PREF_BOOL:
-        return this.pref.getBoolPref(aPrefName);
-      case this.pref.PREF_INT:
-        return this.pref.getIntPref(aPrefName);
-    }
-  } catch (e) {
-    return (typeof aDefaultValue != "undefined") ? aDefaultValue : null;
-  }
-
-  return null;
+/**
+ * Returns the default value of a preference, or null if it does not exist.
+ *
+ * @param {string} aPrefName      - Preference name relative to this branch.
+ * @returns {boolean|number|string|null}
+ */
+GM_PrefManager.prototype.getDefaultValue = function (aPrefName) {
+  return getValue.call(this, this.defPref, aPrefName);
 };
 
 /**
